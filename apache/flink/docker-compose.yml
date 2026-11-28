@@ -3,8 +3,8 @@ version: '1'
 services:
   taskmanager:
     image: my-flink
-    container_name: taskmanager2
-    hostname: taskmanager2
+    container_name: taskmanager
+    hostname: taskmanager
     depends_on:
       - jobmanager
     command: taskmanager
@@ -19,8 +19,8 @@ services:
 
   jobmanager:
     image: my-flink
-    container_name: jobmanager2
-    hostname: jobmanager2
+    container_name: jobmanager
+    hostname: jobmanager
     ports:
       - "8082:8082"
     command: jobmanager
