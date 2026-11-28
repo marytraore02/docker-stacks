@@ -14,6 +14,8 @@ services:
         FLINK_PROPERTIES=
         jobmanager.rpc.address: jobmanager
         taskmanager.numberOfTaskSlots: 6
+    networks:
+      - shared_network_local
 
   jobmanager:
     image: my-flink
@@ -28,3 +30,9 @@ services:
         jobmanager.rpc.address: jobmanager
         rest.address: jobmanager
         rest.port: 8082
+    networks:
+      - shared_network_local
+
+networks:
+  shared_network_local:
+    external: true
