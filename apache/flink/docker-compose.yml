@@ -1,20 +1,4 @@
 services:
-  taskmanager:
-    image: my-flink
-    container_name: taskmanager
-    hostname: taskmanager
-    depends_on:
-      - jobmanager
-    command: taskmanager
-    scale: 1
-    environment:
-      - |
-        FLINK_PROPERTIES=
-        jobmanager.rpc.address: jobmanager
-        taskmanager.numberOfTaskSlots: 6
-    networks:
-      - shared_network_local
-
   jobmanager:
     image: my-flink
     container_name: jobmanager
@@ -28,10 +12,34 @@ services:
         jobmanager.rpc.address: jobmanager
         rest.address: jobmanager
         rest.port: 8082
-    volumes:
-      - /home/mary/Documents/soutenance/project-de-soutenance/flink/target:/opt/flink/usrlib
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://localhost:8082/overview || exit 1"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 10s
+    # volumes:
+    #   - /home/mary/Documents/soutenance/project-de-soutenance/flink/target:/opt/flink/usrlib
     networks:
       - shared_network_local
+
+  taskmanager:
+    image: my-flink
+    container_name: taskmanager
+    hostname: taskmanager
+    depends_on:
+      jobmanager:
+        condition: service_healthy
+    command: taskmanager
+    scale: 1
+    environment:
+      - |
+        FLINK_PROPERTIES=
+        jobmanager.rpc.address: jobmanager
+        taskmanager.numberOfTaskSlots: 6
+    networks:
+      - shared_network_local
+
 
 networks:
   shared_network_local:
