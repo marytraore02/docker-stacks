@@ -19,9 +19,8 @@ services:
       retries: 10
       start_period: 10s
     volumes:
-      - /home/mary/Documents/soutenance/project-de-soutenance/packages/flink-connector-clickhouse-1.17-0.2.0-all.jar:/opt/flink/lib/flink-connector-clickhouse-1.17-0.2.0-all.jar
-    # volumes:
-    #   - /home/mary/Documents/soutenance/project-de-soutenance/flink/target:/opt/flink/usrlib
+      - /home/mary/Documents/soutenance/project-de-soutenance/packages/flink-connector-clickhouse-1.17-0.2.0-all.jar:/opt/flink/lib/flink-connector-clickhouse-1.17-0.2.0-all.jobmanager
+      - /home/mary/Documents/soutenance/project-de-soutenance/packages/flink-sql-connector-clickhouse-1.17.1-9.jar:/opt/flink/lib/flink-sql-connector-clickhouse-1.17.1-9.jar
     networks:
       - shared_network_local
 
@@ -41,6 +40,7 @@ services:
         taskmanager.numberOfTaskSlots: 6
     volumes:
       - /home/mary/Documents/soutenance/project-de-soutenance/packages/flink-connector-clickhouse-1.17-0.2.0-all.jar:/opt/flink/lib/flink-connector-clickhouse-1.17-0.2.0-all.jar
+      - /home/mary/Documents/soutenance/project-de-soutenance/packages/flink-sql-connector-clickhouse-1.17.1-9.jar:/opt/flink/lib/flink-sql-connector-clickhouse-1.17.1-9.jar
     networks:
       - shared_network_local
 
