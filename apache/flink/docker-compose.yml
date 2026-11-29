@@ -1,5 +1,3 @@
-version: '1'
-
 services:
   taskmanager:
     image: my-flink
@@ -30,6 +28,8 @@ services:
         jobmanager.rpc.address: jobmanager
         rest.address: jobmanager
         rest.port: 8082
+    volumes:
+      - /home/mary/Documents/soutenance/project-de-soutenance/flink/target:/opt/flink/usrlib
     networks:
       - shared_network_local
 
