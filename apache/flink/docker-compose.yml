@@ -18,6 +18,8 @@ services:
       timeout: 3s
       retries: 10
       start_period: 10s
+    volumes:
+      - /home/mary/Documents/soutenance/project-de-soutenance/packages/flink-connector-clickhouse-1.17-0.2.0-all.jar:/opt/flink/lib/flink-connector-clickhouse-1.17-0.2.0-all.jar
     # volumes:
     #   - /home/mary/Documents/soutenance/project-de-soutenance/flink/target:/opt/flink/usrlib
     networks:
@@ -37,6 +39,8 @@ services:
         FLINK_PROPERTIES=
         jobmanager.rpc.address: jobmanager
         taskmanager.numberOfTaskSlots: 6
+    volumes:
+      - /home/mary/Documents/soutenance/project-de-soutenance/packages/flink-connector-clickhouse-1.17-0.2.0-all.jar:/opt/flink/lib/flink-connector-clickhouse-1.17-0.2.0-all.jar
     networks:
       - shared_network_local
 
