@@ -6,6 +6,7 @@ services:
     ports:
       - "8082:8082"
     command: jobmanager
+    restart: unless-stopped
     environment:
       - |
         FLINK_PROPERTIES=
@@ -29,6 +30,7 @@ services:
       jobmanager:
         condition: service_healthy
     command: taskmanager
+    restart: unless-stopped
     scale: 1
     environment:
       - |
